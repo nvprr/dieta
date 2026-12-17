@@ -173,8 +173,10 @@ document.addEventListener('click',e=>{
   else if(a==='wk'){weekStart.setDate(weekStart.getDate()+7*Number(v));}
   else if(a==='mode'){const d=day(sel); if(d.mode!==v){d.mode=v; d.meals={};} save();}
   else if(a==='open'){openM=openM===Number(v)?null:Number(v);}
-  else if(a==='chk'){const s=meal(sel,Number(b.dataset.m)); s.c=s.c||{}; if(s.c[v])delete s.c[v];else s.c[v]=1; save();}
-  else if(a==='eat'){const s=meal(sel,Number(v)); s.done=!s.done; save();}
+  else if(a==='chk'){const m=Number(b.dataset.m); const s=meal(sel,m); s.c=s.c||{}; if(s.c[v])delete s.c[v];else s.c[v]=1;
+    const full=D[modeOf(sel)][m].b.some((bl,bi)=>{const ks=bl.map((t,li)=>t&&tickable(t,li)?bi+'_'+li:null).filter(Boolean);return ks.length&&ks.every(k=>s.c[k]);});
+    if(full){s.done=true;s.auto=true;} else if(s.auto){s.done=false;s.auto=false;} save();}
+  else if(a==='eat'){const s=meal(sel,Number(v)); s.done=!s.done; s.auto=false; save();}
   else if(a==='reset'){if(S.days[sel]){const md=S.days[sel].mode;S.days[sel]={meals:{}};if(md)S.days[sel].mode=md;save();}}
   const y=window.scrollY; render(); if(a!=='day'&&a!=='wk') window.scrollTo(0,y);
 });
